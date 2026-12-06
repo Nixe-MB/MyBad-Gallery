@@ -1,0 +1,25 @@
+/* ============================================================================
+   nav.css  -  the paper index tabs at the top of every page (built by js/core/nav.js)
+   ============================================================================ */
+:root{--nav-h:62px}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);z-index:39;background:var(--desk)}
+.topnav{position:sticky;top:0;z-index:40;display:flex;align-items:flex-end;gap:.8rem;padding:calc(env(safe-area-inset-top,0px) + .5rem) clamp(.8rem,3vw,2.4rem) 0;background-color:color-mix(in srgb,var(--desk) 92%,var(--tint,var(--desk)));background-image:var(--grain);border-bottom:1.5px solid var(--ink);animation:fade .5s ease both}
+.brand{align-self:center;margin:0 .6rem .45rem 0;font:600 1.7rem/1 var(--hand);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand b{display:inline-block;font-weight:600;animation:sway 6s ease-in-out infinite}
+.pgtabs{display:flex;align-items:flex-end;gap:.35rem;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding-top:.3rem}
+.pgtabs::-webkit-scrollbar{display:none}
+.pgtab{flex:none;display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1rem .5rem;border:1.5px solid var(--ink);border-bottom:none;border-radius:10px 10px 0 0;background-color:color-mix(in srgb,var(--sheet) 70%,var(--desk));color:var(--ink);font:inherit;font-size:1rem;text-decoration:none;cursor:pointer;transform:translateY(5px);transition:transform .45s var(--ease),background-color .3s}
+.pgtab span{font-size:1.1rem;line-height:1}
+.pgtab:hover{transform:translateY(1px)}
+.pgtab[aria-current="page"]{background-color:var(--sheet);transform:translateY(1.5px);font-weight:bold;position:relative;z-index:2}
+.pgtab[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:5px;background-color:var(--sheet)}
+.navtools{display:flex;gap:.4rem;align-self:center;margin-bottom:.4rem}
+.ib{width:2.5rem;height:2.5rem;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer;transition:transform .45s var(--ease),background .3s,color .3s}
+.ib:hover{transform:translateY(-2px) rotate(-8deg)}
+.ib[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+@media (max-width:760px){
+  .topnav{flex-wrap:wrap;gap:.2rem .6rem}
+  .brand{order:1;margin-bottom:.2rem}.navtools{order:2;margin-left:auto}
+  .pgtabs{order:3;flex:1 0 100%}
+  .pgtab{padding:.5rem .8rem .45rem;font-size:.95rem}
+}

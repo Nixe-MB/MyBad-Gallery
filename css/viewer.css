@@ -31,3 +31,32 @@
 .panelbox dd{margin:0}
 .panelbox input{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:.5rem .1rem;margin:.6rem 0 1rem}
 .gate{z-index:200}
+
+/* ---------- ambient glow and colour palette (js/colour.js) ---------- */
+#lb{--glow:transparent}
+#lb::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--glow) 60%,transparent),transparent 68%);opacity:.55}
+#lb>*{position:relative;z-index:1}
+.pal{display:flex;justify-content:center;gap:.5rem;min-height:1.6rem;margin-top:.4rem}
+.sw{width:1.5rem;height:1.5rem;padding:0;border-radius:50%;border:2px solid var(--print);box-shadow:0 1px 3px var(--shadow);cursor:pointer;transition:transform .35s var(--ease)}
+.sw:hover{transform:scale(1.25)}
+
+/* ---------- full-screen "views" (the one-file preview opens the other pages this way) ---------- */
+.view{z-index:60;padding:0;overflow:auto;background-color:var(--desk);background-image:var(--grain);scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+
+/* ---------- panels sit above the preview's views ---------- */
+.overlay.panel{z-index:90}
+
+/* ---------- Settings panel (js/core/settings.js) ---------- */
+.setbox{display:flex;flex-direction:column;max-height:min(90vh,44rem)}
+.sbody{overflow:auto;scrollbar-width:none;margin:0 -.3rem;padding:0 .3rem;flex:1}
+.sbody::-webkit-scrollbar{display:none}
+.sg{margin:0 0 1.1rem}
+.sg h3{margin:0 0 .45rem;font:600 1.35rem var(--hand);color:var(--soft)}
+.sgrow{display:flex;flex-wrap:wrap;gap:.45rem}
+.sg .chip{min-height:36px;padding:.25rem .85rem;font-size:.95rem}
+.sg input[type=range]{width:100%;accent-color:var(--accent)}
+.swatch{width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--ink);background:var(--c);cursor:pointer;transition:transform .35s var(--ease)}
+.swatch:hover{transform:scale(1.12)}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--ink)}
+.sfoot{display:flex;justify-content:space-between;gap:.8rem;margin-top:1rem}

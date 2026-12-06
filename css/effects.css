@@ -64,3 +64,11 @@
 .calm .scribble{stroke-dashoffset:0}
 .calm .wash,.calm .plane,.calm .intro,.calm .fireflies{display:none}
 .paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}        /* saves battery in background tabs */
+
+/* ---------- "Performance: lite" (set automatically on slow devices, or in Settings) ---------- */
+.lite .wash,.lite .drift,.lite .fireflies,.lite .plane,.lite .intro{display:none}
+.lite .strip .track{animation:none}
+.lite .frame::after{display:none}
+.lite .frame{background:var(--pc);box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.lite .sheet{background-image:none;animation:none;box-shadow:0 3px 10px -6px var(--shadow)}
+.lite .print{transition:none;opacity:1;translate:none}

@@ -1,0 +1,23 @@
+/* pages/puzzle.css  -  Slide Puzzle */
+.pwrap{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
+@media (max-width:860px){.pwrap{grid-template-columns:minmax(0,1fr)}}
+.pframe{position:relative;padding:clamp(.6rem,1.6vw,1rem)}
+.pboard{position:relative;width:100%;aspect-ratio:1;background:var(--imgbg);overflow:hidden;touch-action:manipulation;box-shadow:inset 0 0 0 2px var(--print)}
+.tile{position:absolute;padding:0;border:0;background:none;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:left .24s var(--ease),top .24s var(--ease),opacity .8s ease,filter .4s}
+.pboard.nofx .tile{transition:none}
+.tile img{position:absolute;max-width:none;pointer-events:none;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px var(--print),inset 0 0 10px rgba(0,0,0,.14)}
+@media (hover:hover){.tile:hover{filter:brightness(1.08)}}
+.tile.last{opacity:0;pointer-events:none}
+.pboard.solved .tile.last{opacity:1}
+.pboard.solved .tile::after{box-shadow:none}
+.pboard.solved{animation:solvedglow 1.2s ease}
+@keyframes solvedglow{50%{box-shadow:0 0 0 6px var(--accent),inset 0 0 0 2px var(--print)}}
+.pfull{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}
+.pboard.peek .pfull{opacity:1}
+.ppick h3{margin:0 0 .5rem;font:600 1.4rem var(--hand);color:var(--soft)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.3rem,1fr));gap:.55rem}
+.pthumb{padding:.25rem;border:0;background:var(--print);box-shadow:0 1px 1px rgba(0,0,0,.14),0 6px 10px -6px var(--shadow);cursor:pointer;rotate:var(--r,0deg);transition:rotate .5s var(--ease),translate .5s var(--ease)}
+.pthumb img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--imgbg)}
+.pthumb[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+@media (hover:hover){.pthumb:hover{rotate:0deg;translate:0 -4px}}

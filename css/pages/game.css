@@ -1,0 +1,15 @@
+/* pages/game.css  -  what every game page shares: heading, control bar, stats, win card */
+.game{max-width:64rem;margin:0 auto;animation:rise .7s var(--ease) both}
+.ghead{margin:1.1rem 0 1rem}
+.ghead h1{margin:.2rem 0 .1rem;font-size:clamp(2.2rem,6vw,3.6rem)}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 1.2rem}
+.grow{display:flex;gap:.5rem;flex-wrap:wrap}
+.gstats{display:flex;gap:1.2rem;margin-left:auto;font:600 1.35rem var(--hand);color:var(--soft)}
+.gstats b{display:inline-block;min-width:2.2ch;font:400 1.3rem var(--serif);color:var(--ink);text-align:right}
+.gbest{margin-top:1rem;font:500 1.35rem var(--hand);color:var(--soft)}
+.gwin{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:1rem;background:color-mix(in srgb,var(--veil) 88%,transparent);animation:fade .3s ease}
+.gwin .paper{max-width:22rem;text-align:center;animation:lift .4s var(--ease)}
+.gwin h2{display:block;margin-bottom:.4rem}
+.gwin p{margin:.3rem 0}
+.gwin .grow{justify-content:center;margin-top:1rem}
+.gwin .star{font-size:2.4rem;display:block;animation:sway 3s ease-in-out infinite}

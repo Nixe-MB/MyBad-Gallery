@@ -9,15 +9,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍀%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IM+Fell+English:ital@0;1&family=Kalam&family=Reenie+Beanie&display=swap">
 <script>try{var t=localStorage.getItem('pg-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/effects.css"><link rel="stylesheet" href="css/about.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/viewer.css">
+<link rel="stylesheet" href="css/pages/about.css">
+
 </head>
-<body>
+<body data-page="about">
 <div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="fireflies" aria-hidden="true"></div>
 <div class="drift" aria-hidden="true"></div>
-<div class="wrap about">
-  <div class="topbar"><a class="back" href="index.html">← Back to the gallery</a><button class="btn" id="themeBtn" type="button">Dark paper</button></div>
-  <article class="paper">
+<div class="scrollrail" aria-hidden="true"><i>🍀</i></div>
+<div id="nav"></div>
+<div class="wrap"><main id="page"><div class="about"><article class="paper">
 <!--ABOUT-->
     <h1>About</h1>
     <p class="lead">This website is a collection of all MyBad’s photographs. The photos you see here are all small, ordinary moments I did not want to let slip away: a street at golden hour, a cat who decided I was worth a look, a plate of food that deserved a picture, a few friends in ridiculous costumes.</p>
@@ -36,10 +44,24 @@
     <h2>Say hello</h2>
     <!-- Add your email or a social link here, for example: <p>You can reach me at <a href="mailto:you@example.com">you@example.com</a>.</p> -->
     <p>If something here made you smile, I would love to hear about it. You can find me wherever you found this link.</p>
+    <form id="hello" class="hello" hidden><label>Your name (optional)<input name="name" type="text" autocomplete="name"></label><label>Your note<textarea name="message" rows="4" required></textarea></label><input class="hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Send</button><p class="hellostatus" role="status"></p></form>
     <p class="sign">Thanks for stopping by. — MyBad 🍀</p>
 <!--/ABOUT-->
-  </article>
-</div>
-<script src="js/config.js"></script><script src="js/text.js"></script><script src="js/util.js"></script><script src="js/audio.js"></script><script src="js/effects.js"></script><script src="js/about.js"></script>
+</article></div></main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script defer src="js/config.js"></script>
+<script defer src="data/photos.js"></script>
+<script defer src="js/text.js"></script>
+<script defer src="js/core/util.js"></script>
+<script defer src="js/core/audio.js"></script>
+<script defer src="js/core/ui.js"></script>
+<script defer src="js/core/perf.js"></script>
+<script defer src="js/core/images.js"></script>
+<script defer src="js/core/effects.js"></script>
+<script defer src="js/core/settings.js"></script>
+<script defer src="js/core/nav.js"></script>
+<script defer src="js/boot.js"></script>
+<script defer src="js/pages/about.js"></script>
+
 </body>
 </html>
